@@ -69,3 +69,7 @@ hooks     = []
 routes    = true
 
 [tool.splent.config]
+
+[tool.splent.config_schema]
+SPLENT_INSTANCES = { type = "bool", bind = "derivation", help = "Whether one installation serves many instances, each a product on its own at its address." }
+SPLENT_INSTANCES_OPEN_WHEN_CLOSED = { type = "list", bind = "derivation", help = "Blueprints that still write in an instance that is closed, such as the one of the sign-in." }
