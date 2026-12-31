@@ -1,0 +1,62 @@
+{% extends shell('app') %}
+
+{% block title %}{{ _('Instances') }}{% endblock %}
+{% block head %}{{ super() }}{% if waiting %}<meta http-equiv="refresh" content="4">{% endif %}{% endblock %}
+
+{% macro act(one, what, label, confirm=None, kind='outline-secondary') -%}
+<form method="post" action="{{ url_for('instances.change', name=one.name, what=what) }}"{% if confirm %} data-confirm="{{ confirm }}" data-confirm-button="{{ label }}"{% endif %}>
+    {{ form.csrf_token }}
+    <button class="btn btn-{{ kind }} btn-sm" type="submit">{{ label }}</button>
+</form>
+{%- endmacro %}
+
+{% block content %}
+<h1 class="h2 mb-2">{{ _('Instances') }}</h1>
+<p class="text-muted mb-4">{{ _('Each one is on its own: its people, its groups, its files and its settings.') }}</p>
+{{ flashes() }}
+
+<ul class="list-group mb-5">
+    {% for one in instances %}
+    <li class="list-group-item d-flex flex-wrap align-items-center justify-content-between gap-3 py-3">
+        <div>
+            {% if one.serves %}<a class="fw-bold" href="{{ root }}/{{ one.name }}/">{{ one.title }}</a>{% else %}<strong>{{ one.title }}</strong>{% endif %}
+            <div class="text-muted small">{{ host }}{{ root }}/{{ one.name }}</div>
+            {% if one.problem %}<details class="small mt-1"><summary>{{ _('What went wrong') }}</summary><code>{{ one.problem }}</code></details>{% endif %}
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            {% if one.current %}<span class="badge bg-primary">{{ _('Current') }}</span>
+            {% elif one.state == 'preparing' %}<span class="badge bg-secondary">{{ _('Being prepared') }}</span>
+            {% elif one.state == 'closed' %}<span class="badge bg-secondary">{{ _('Closed') }}</span>
+            {{ act(one, 'reopen', _('Open again')) }}
+            {% elif one.state == 'failed' %}<span class="badge bg-danger">{{ _('It failed') }}</span>
+            {{ act(one, 'again', _('Try again')) }}
+            {{ act(one, 'forget', _('Take off the list')) }}
+            {% else %}
+            {{ act(one, 'current', _('Make it the current one'), _('The address of the site takes everybody to %(title)s.', title=one.title)) }}
+            {{ act(one, 'close', _('Close'), _('%(title)s can only be read from now on.', title=one.title)) }}
+            {% endif %}
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+
+<h2 class="h5 mb-1">{{ _('Create another') }}</h2>
+<p class="text-muted mb-3">{{ _('It starts empty. You administer it, with the password you have now.') }}</p>
+<form method="post" style="max-width: 40rem">
+    {{ form.csrf_token }}
+    <div class="row g-3 mb-3">
+        <div class="col-sm-8">
+            <label class="form-label" for="instance-title">{{ _('Name') }}</label>
+            <input class="form-control" id="instance-title" name="title" value="{{ title }}" required maxlength="120">
+        </div>
+        <div class="col-sm-4">
+            <label class="form-label" for="instance-name">{{ _('Address') }}</label>
+            <div class="input-group">
+                <span class="input-group-text">/</span>
+                <input class="form-control" id="instance-name" name="name" value="{{ name }}" required maxlength="24" pattern="[a-z0-9]+(-[a-z0-9]+)*">
+            </div>
+        </div>
+    </div>
+    <button class="btn btn-primary" type="submit">{{ _('Create') }}</button>
+</form>
+{% endblock %}

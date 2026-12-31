@@ -1,0 +1,138 @@
+# Translations template for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-31 10:37+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/splent_io/splent_feature_instances/__init__.py:23
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:3
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:14
+msgid "Instances"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/routes.py:50
+msgid "It is being prepared. It takes less than a minute."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/routes.py:68
+msgid "Done."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:38
+msgid "Write its name, of 120 characters at most."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:44
+#, python-format
+msgid "The address has lower case letters, digits and hyphens, %(most)s at most."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:50
+msgid "There is one at that address already."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:58
+msgid "It did not fail."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:68
+msgid "It is not on the list any more."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:70
+msgid "It is the current one. Make another it first."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/services.py:73
+msgid "It has changed meanwhile. Look at it again."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:15
+msgid ""
+"Each one is on its own: its people, its groups, its files and its "
+"settings."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:24
+msgid "What went wrong"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:27
+msgid "Current"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:28
+msgid "Being prepared"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:29
+msgid "Closed"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:30
+msgid "Open again"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:31
+msgid "It failed"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:32
+msgid "Try again"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:33
+msgid "Take off the list"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:35
+msgid "Make it the current one"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:35
+#, python-format
+msgid "The address of the site takes everybody to %(title)s."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:36
+msgid "Close"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:36
+#, python-format
+msgid "%(title)s can only be read from now on."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:43
+msgid "Create another"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:44
+msgid "It starts empty. You administer it, with the password you have now."
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:49
+msgid "Name"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:53
+msgid "Address"
+msgstr ""
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:60
+msgid "Create"
+msgstr ""
+

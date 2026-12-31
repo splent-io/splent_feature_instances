@@ -1,0 +1,71 @@
+[build-system]
+requires = ["setuptools>=80.3.1", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splent_feature_instances"
+version = "0.0.0"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "LGPL-3.0-or-later"
+license-files = ["COPYING", "COPYING.LESSER"]
+
+dependencies = [
+    "splent_framework>=1.50.0",
+    "openpyxl>=3.1,<4",
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+exclude = ["*.tests", "*.tests.*"]
+
+[tool.setuptools.package-data]
+"splent_io.splent_feature_instances" = [
+    "assets/vendor/**/LICENSE*",
+    "assets/vendor/**/*.LICENSE*",
+    "assets/vendor/**/NOTICE*",
+    "assets/vendor/**/notices.txt",
+    "assets/vendor/**/license.md",
+    "assets/js/**/LICENSE*",
+    "assets/js/**/*.LICENSE*",
+    "assets/js/**/NOTICE*",
+    "assets/js/**/notices.txt",
+    "assets/js/**/license.md",
+]
+
+[tool.splent]
+cli_version = "1.98.0"
+
+[tool.splent.contract]
+description = "Several of the same product, each on its own: a course, an edition, a client"
+archetype = "light"
+
+[tool.splent.contract.provides]
+routes     = ["/admin/instances", "/admin/instances/<name>/<any(current,close,reopen,forget,again):what>"]
+blueprints = ["instances_bp"]
+models     = []
+commands   = []
+hooks      = []
+services   = []
+signals    = []
+translations = ["es"]
+docker     = []
+
+[tool.splent.contract.requires]
+features = ["auth"]
+features_optional = ["profile"]
+env_vars = []
+signals  = []
+
+[tool.splent.contract.extensible]
+services  = []
+templates = ["instances/admin.html"]
+models    = []
+hooks     = []
+routes    = true
+
+[tool.splent.config]

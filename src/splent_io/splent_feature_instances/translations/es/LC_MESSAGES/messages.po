@@ -1,0 +1,142 @@
+# Spanish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-31 10:37+0000\n"
+"PO-Revision-Date: 2026-12-31 10:37+0000\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n == 1 ? 0 : n != 0 && n % 1000000 == 0"
+" ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: src/splent_io/splent_feature_instances/__init__.py:23
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:3
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:14
+msgid "Instances"
+msgstr "Instancias"
+
+#: src/splent_io/splent_feature_instances/routes.py:50
+msgid "It is being prepared. It takes less than a minute."
+msgstr "Se está preparando. Tarda menos de un minuto."
+
+#: src/splent_io/splent_feature_instances/routes.py:68
+msgid "Done."
+msgstr "Hecho."
+
+#: src/splent_io/splent_feature_instances/services.py:38
+msgid "Write its name, of 120 characters at most."
+msgstr "Escribe su nombre, de 120 caracteres como mucho."
+
+#: src/splent_io/splent_feature_instances/services.py:44
+#, python-format
+msgid "The address has lower case letters, digits and hyphens, %(most)s at most."
+msgstr "La dirección lleva minúsculas, números y guiones, %(most)s como mucho."
+
+#: src/splent_io/splent_feature_instances/services.py:50
+msgid "There is one at that address already."
+msgstr "Ya hay una en esa dirección."
+
+#: src/splent_io/splent_feature_instances/services.py:58
+msgid "It did not fail."
+msgstr "No ha fallado."
+
+#: src/splent_io/splent_feature_instances/services.py:68
+msgid "It is not on the list any more."
+msgstr "Ya no está en la lista."
+
+#: src/splent_io/splent_feature_instances/services.py:70
+msgid "It is the current one. Make another it first."
+msgstr "Es la actual. Antes, haz que lo sea otra."
+
+#: src/splent_io/splent_feature_instances/services.py:73
+msgid "It has changed meanwhile. Look at it again."
+msgstr "Ha cambiado mientras tanto. Vuelve a mirarla."
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:15
+msgid ""
+"Each one is on its own: its people, its groups, its files and its "
+"settings."
+msgstr ""
+"Cada una va por su cuenta, con sus personas, sus grupos, sus ficheros y "
+"sus ajustes."
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:24
+msgid "What went wrong"
+msgstr "Qué ha fallado"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:27
+msgid "Current"
+msgstr "Actual"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:28
+msgid "Being prepared"
+msgstr "En preparación"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:29
+msgid "Closed"
+msgstr "Cerrada"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:30
+msgid "Open again"
+msgstr "Volver a abrir"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:31
+msgid "It failed"
+msgstr "Ha fallado"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:32
+msgid "Try again"
+msgstr "Reintentar"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:33
+msgid "Take off the list"
+msgstr "Quitar de la lista"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:35
+msgid "Make it the current one"
+msgstr "Hacerla la actual"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:35
+#, python-format
+msgid "The address of the site takes everybody to %(title)s."
+msgstr "La dirección del sitio llevará a todo el mundo a %(title)s."
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:36
+msgid "Close"
+msgstr "Cerrar"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:36
+#, python-format
+msgid "%(title)s can only be read from now on."
+msgstr "A partir de ahora %(title)s solo se podrá consultar."
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:43
+msgid "Create another"
+msgstr "Crear otra"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:44
+msgid "It starts empty. You administer it, with the password you have now."
+msgstr "Empieza vacía. La administras tú, con la contraseña que tienes ahora."
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:49
+msgid "Name"
+msgstr "Nombre"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:53
+msgid "Address"
+msgstr "Dirección"
+
+#: src/splent_io/splent_feature_instances/templates/instances/admin.html:60
+msgid "Create"
+msgstr "Crear"
+
