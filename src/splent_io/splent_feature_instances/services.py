@@ -23,10 +23,16 @@ class InstanceRefused(ValueError):
     """What is wrong, in words for whoever tried."""
 
 
+def can_see(user) -> bool:
+    """Whoever administers any of them sees the list, and goes to the others
+    from it. There they sign in as in any."""
+    return getattr(user, "role", None) in ADMIN_ROLES and instances_on()
+
+
 def can_manage(user) -> bool:
     """Whoever runs the current one. An administrator of one that ended has
     nothing to say about the rest."""
-    if getattr(user, "role", None) not in ADMIN_ROLES or not instances_on():
+    if not can_see(user):
         return False
     current = catalog().current()
     return current is not None and current.name == current_instance()

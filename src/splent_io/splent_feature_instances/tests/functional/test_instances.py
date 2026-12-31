@@ -35,10 +35,14 @@ def test_only_whoever_runs_the_current_one(test_client, accounts, site, prepared
     assert test_client.get(PATH).status_code == 404
     assert _post(test_client, name="2027", title="Next").status_code == 404
     _as(test_client, "root")
-    assert "Course 2025" in test_client.get(PATH).text
-    # An administrator of one that is not the current one.
+    page = test_client.get(PATH).text
+    assert "Course 2025" in page and "Create another" in page
+    # An administrator of one that is not the current one only looks.
     site.make_current("2025")
-    assert test_client.get(PATH).status_code == 404
+    page = test_client.get(PATH).text
+    assert "Course 2025" in page and "Course 2026" in page
+    assert "Create another" not in page and PATH + "/" not in page
+    assert _post(test_client, name="2027", title="Next").status_code == 404
     assert _post(test_client, "/2026/close").status_code == 404
     assert prepared == [] and site.get("2026").state == "ready"
 

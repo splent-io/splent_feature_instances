@@ -84,7 +84,7 @@ msgstr "En preparación"
 
 #: src/splent_io/splent_feature_instances/templates/instances/admin.html:29
 msgid "Closed"
-msgstr "Cerrada"
+msgstr "Solo consulta"
 
 #: src/splent_io/splent_feature_instances/templates/instances/admin.html:30
 msgid "Open again"

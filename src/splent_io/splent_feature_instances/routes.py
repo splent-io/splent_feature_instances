@@ -21,6 +21,7 @@ def _page(title="", name="", status=200):
         waiting=any(one.state == "preparing" for one in found),
         root=request.script_root.rpartition("/")[0],
         host=request.host,
+        manages=services.can_manage(current_user),
         title=title,
         name=name,
         form=ActionForm(),
@@ -31,7 +32,8 @@ def _page(title="", name="", status=200):
 @instances_bp.route("/admin/instances", methods=["GET"])
 @login_required
 def admin():
-    _allowed()
+    if not services.can_see(current_user):
+        abort(404)
     return _page()
 
 

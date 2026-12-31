@@ -27,11 +27,13 @@
             {% if one.current %}<span class="badge bg-primary">{{ _('Current') }}</span>
             {% elif one.state == 'preparing' %}<span class="badge bg-secondary">{{ _('Being prepared') }}</span>
             {% elif one.state == 'closed' %}<span class="badge bg-secondary">{{ _('Closed') }}</span>
-            {{ act(one, 'reopen', _('Open again')) }}
+            {% if manages %}{{ act(one, 'reopen', _('Open again')) }}{% endif %}
             {% elif one.state == 'failed' %}<span class="badge bg-danger">{{ _('It failed') }}</span>
+            {% if manages %}
             {{ act(one, 'again', _('Try again')) }}
             {{ act(one, 'forget', _('Take off the list')) }}
-            {% else %}
+            {% endif %}
+            {% elif manages %}
             {{ act(one, 'current', _('Make it the current one'), _('The address of the site takes everybody to %(title)s.', title=one.title)) }}
             {{ act(one, 'close', _('Close'), _('%(title)s can only be read from now on.', title=one.title)) }}
             {% endif %}
@@ -40,6 +42,7 @@
     {% endfor %}
 </ul>
 
+{% if manages %}
 <h2 class="h5 mb-1">{{ _('Create another') }}</h2>
 <p class="text-muted mb-3">{{ _('It starts empty. You administer it, with the password you have now.') }}</p>
 <form method="post" style="max-width: 40rem">
@@ -59,4 +62,5 @@
     </div>
     <button class="btn btn-primary" type="submit">{{ _('Create') }}</button>
 </form>
+{% endif %}
 {% endblock %}

@@ -10,14 +10,14 @@ from splent_framework.decorators.decorators import register_access_policy
 from splent_framework.instances import on_instance_created
 from splent_framework.nav.menu_registry import register_menu_item
 
-from splent_io.splent_feature_instances.services import can_manage, first_account
+from splent_io.splent_feature_instances.services import can_see, first_account
 
 instances_bp = create_blueprint(__name__)
 
 
 def init_feature(app):
     on_instance_created("instances", first_account)
-    register_access_policy("instances.admin", lambda user, *_: can_manage(user))
+    register_access_policy("instances.admin", lambda user, *_: can_see(user))
     register_menu_item(
         "instances",
         _l("Instances"),

@@ -12,6 +12,7 @@ SPLENT_INSTANCES = true
 - The first one is made in the terminal: `python -m splent_framework.instances create 2026 "Course 2026/2027"`.
 - Whoever creates another is its administrator there, with the password they have now. Nothing else goes from one to the next.
 - One that is closed is only read.
+- An administrator of any of them sees the whole list. Only one of the current one changes it.
 - A database that already has accounts is not taken.
 - The user of the database has to be able to create the ones that start with the name of the product's:
 
