@@ -18,6 +18,8 @@ from splent_framework.optional import optional_module
 from splent_framework.roles import ADMIN_ROLES
 from splent_io.splent_feature_auth.models import User
 
+from splent_io.splent_feature_instances.repositories import UserRepository
+
 
 class InstanceRefused(ValueError):
     """What is wrong, in words for whoever tried."""
@@ -108,7 +110,7 @@ def account_of(user) -> dict:
 def first_account(instance, given: dict) -> None:
     """In the new one: whoever created it administers it. One made in the
     terminal has none yet (``splent user:create-admin``)."""
-    if not given.get("email") or User.query.first():
+    if not given.get("email") or UserRepository().first():
         return
     user = User(email=given["email"], active=True, role="admin")
     user.set_unusable_password()
